@@ -60,7 +60,7 @@ jobs:
           key: renovate-${{ steps.key.outputs.day }}
           restore-keys: renovate-
 
-      - uses: actions/create-github-app-token@v3.3.0
+      - uses: actions/create-github-app-token@v3.4.0
         id: token
         with:
           client-id: ${{ vars.RENOVATE_CLIENT_ID }}
