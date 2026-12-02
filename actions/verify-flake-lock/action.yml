@@ -1,5 +1,5 @@
 name: verify flake.lock
-description: Fails when a locked github input is not on the branch or tag it follows or newer than min-age
+description: Fails when a locked input does not match flake.nix, is not on the branch or tag it follows, or is newer than min-age
 
 inputs:
   lockfile:
@@ -19,6 +19,13 @@ runs:
       with:
         version: v2026.11.14
         sha256: fdf945a962cd4a3217f8f6bc8d6bbbbd1c600d0b252cbd05f87652887e020baa
+
+    - id: nix
+      shell: bash
+      run: echo "installed=$(command -v nix >/dev/null && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+    - if: steps.nix.outputs.installed == 'false'
+      uses: DeterminateSystems/determinate-nix-action@v3.24.3
 
     - shell: bash
       env:
