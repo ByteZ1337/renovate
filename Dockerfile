@@ -2,18 +2,18 @@
 # install-tool checks each download against the checksum in the image's own tool-versions data
 # for integrity.
 
-FROM renovate/renovate:44.239.1@sha256:7dba1a3b916a2cf302ba0df458ddcc8fcbac3c92d0fe9882ac13ba0363de656b
+FROM renovate/renovate:44.263.3@sha256:7866a93dda59fff4f7d6ab500e1fdf9fe426f136e458fa2d123f0f2236c7c629
 
 # renovate: datasource=github-releases depName=cli/cli extractVersion=^v(?<version>.+)$
-ARG GH_VERSION=2.104.0
+ARG GH_VERSION=2.105.0
 # renovate: datasource=github-releases depName=jdx/mise extractVersion=^v(?<version>.+)$
-ARG MISE_VERSION=2026.11.7
+ARG MISE_VERSION=2026.11.10
 # renovate: datasource=github-releases depName=containerbase/nix-prebuild
 ARG NIX_VERSION=2.35.6
 # renovate: datasource=rust-version depName=rust
 ARG RUST_VERSION=1.100.0
 # renovate: datasource=github-releases depName=github/gh-actions-lock
-ARG GH_ACTIONS_LOCK_VERSION=v0.4.1
+ARG GH_ACTIONS_LOCK_VERSION=v0.5.1
 
 USER root
 RUN for tool in "gh $GH_VERSION" "mise $MISE_VERSION" "nix $NIX_VERSION" "rust $RUST_VERSION"; do \

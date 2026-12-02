@@ -13,7 +13,7 @@ runs:
       env:
         GH_TOKEN: ${{ inputs.token }}
         # renovate: datasource=github-releases depName=github/gh-actions-lock
-        GH_ACTIONS_LOCK_VERSION: v0.4.1
+        GH_ACTIONS_LOCK_VERSION: v0.5.1
       run: |
         dir="$RUNNER_TEMP/gh-actions-lock"
         mkdir -p "$dir"
