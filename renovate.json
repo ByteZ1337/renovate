@@ -5,6 +5,17 @@
     {
       "matchFileNames": ["Dockerfile"],
       "groupName": "renovate image"
+    },
+    {
+      "description": "sync ci verify-actions-lock version with image",
+      "matchPackageNames": ["github/gh-actions-lock"],
+      "groupName": "renovate image"
+    },
+    {
+      "description": "Base image has to ship hashes of new versions",
+      "matchFileNames": ["Dockerfile"],
+      "matchPackageNames": ["cli/cli", "jdx/mise", "containerbase/nix-prebuild", "rust"],
+      "minimumReleaseAge": "14 days"
     }
   ]
 }
